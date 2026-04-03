@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>mail-obscure example</title>
+  </head>
+  <body>
+    <h1>mail-obscure example</h1>
+
+    <p>The email address below is not present anywhere in this file's source.</p>
+
+    <!-- Target elements — must appear before the script tag -->
+    <p>Link: <a id="contact-email"></a></p>
+    <p>Plain text: <span class="footer-mail"></span></p>
+
+    <script>
+      // mail-obscure v1.0.0
+      (function () {
+        // ============================================================
+        //  CONFIGURATION — edit the values below
+        // ============================================================
+        //
+        //  To encode your email, open your browser console and run:
+        //    "hello@example.com".split('').map(c => c.charCodeAt(0))
+        //  Then paste the resulting array into the email field below.
+        //
+        const CONFIG = {
+          // "hello@example.com" encoded as char codes
+          email: [104, 101, 108, 108, 111, 64, 101, 120, 97, 109, 112, 108, 101, 46, 99, 111, 109],
+          delay: 1500,
+          targets: [
+            "#contact-email",
+            ".footer-mail"
+          ]
+        };
+        //
+        // ============================================================
+        //  END CONFIGURATION — do not edit below this line
+        // ============================================================
+
+        const decode = (codes) => codes.map((c) => String.fromCharCode(c)).join("");
+
+        const inject = (email, targets) => {
+          for (const selector of targets) {
+            for (const el of document.querySelectorAll(selector)) {
+              if (el.tagName.toLowerCase() === "a") {
+                el.href = `mailto:${email}`;
+                el.textContent = email;
+              } else {
+                el.textContent = email;
+              }
+            }
+          }
+        };
+
+        setTimeout(() => {
+          const email = decode(CONFIG.email);
+          inject(email, CONFIG.targets);
+        }, CONFIG.delay);
+      })();
+    </script>
+  </body>
+</html>
